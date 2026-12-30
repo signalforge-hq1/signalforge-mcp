@@ -160,14 +160,14 @@ Errors come back as MCP tool errors (`isError: true`) with a message that says w
 
 ## Pricing
 
-The MCP server is free and open source. API usage is billed by RapidAPI according to the plan you subscribe to on each listing. Plans checked on December 29, 2026:
+The MCP server is free and open source. API usage is billed by RapidAPI according to the plan you subscribe to on each listing. Plans checked on December 30, 2026:
 
 | Plan | Website Contact Extractor | Signup Fraud and Email Risk | Domain Email Security and SSL Audit |
 | --- | --- | --- | --- |
-| Basic | $0 / month, 25 requests | $0 / month, 50 requests | $0 / month, 25 requests |
-| Pro | $9 / month, 1,000 requests | $9 / month, 2,500 requests | $9 / month, 1,000 requests |
-| Ultra | $29 / month, 5,000 requests | $29 / month, 15,000 requests | $29 / month, 5,000 requests |
-| Mega | $79 / month, 20,000 requests | $79 / month, 75,000 requests | $79 / month, 20,000 requests |
+| Basic | $0 / month, 50 requests | $0 / month, 500 requests | $0 / month, 300 requests |
+| Pro | $9 / month, 11,000 requests | $9 / month, 22,000 requests | $9 / month, 11,000 requests |
+| Ultra | $29 / month, 550,000 requests | $29 / month, 110,000 requests | $29 / month, 55,000 requests |
+| Mega | $79 / month, 1,500,000 requests | $79 / month, 550,000 requests | $79 / month, 160,000 requests |
 
 Each successful tool call uses one request from that API's plan. Plans are per API, so subscribe separately to each API you want to use. See the live pricing pages: [Contact Extractor](https://rapidapi.com/signalforgehq1/api/signal-forge-website-contact-extractor/pricing), [Signup Fraud and Email Risk](https://rapidapi.com/signalforgehq1/api/signal-forge-signup-fraud-and-email-risk-api/pricing), [Domain Email Security and SSL Audit](https://rapidapi.com/signalforgehq1/api/signal-forge-domain-email-security-and-ssl-audit-api/pricing).
 
