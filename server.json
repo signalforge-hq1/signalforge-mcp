@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.signalforge/mcp",
+  "title": "Signal Forge",
+  "description": "Contact extraction, signup email risk, and domain email security audits via your RapidAPI key.",
+  "websiteUrl": "https://signalforge.dev",
+  "repository": {
+    "url": "https://github.com/signalforge-hq1/signalforge-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@signalforge/mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RAPIDAPI_KEY",
+          "description": "Your RapidAPI key, subscribed to the Signal Forge APIs (free Basic plans available).",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

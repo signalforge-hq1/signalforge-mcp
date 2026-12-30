@@ -1,0 +1,61 @@
+{
+  "name": "@signalforge/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Signal Forge RapidAPI tools: website contact extraction, signup email risk, and domain email security and SSL audits.",
+  "mcpName": "dev.signalforge/mcp",
+  "license": "MIT",
+  "author": "Signal Forge",
+  "homepage": "https://signalforge.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/signalforge-hq1/signalforge-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/signalforge-hq1/signalforge-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "signal-forge",
+    "rapidapi",
+    "contact-extractor",
+    "email-risk",
+    "signup-fraud",
+    "domain-security",
+    "spf",
+    "dmarc",
+    "ssl",
+    "ai-agents"
+  ],
+  "type": "module",
+  "bin": {
+    "signalforge-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "npm run build && vitest run",
+    "start": "node dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
