@@ -1,11 +1,13 @@
-# Launch snippets (drafts, not published)
+# Launch snippets
 
-Prepared Dec 29, 2026. Nothing below has been added to signalforge.dev or the examples README.
+The Signal Forge MCP server is published. Install instructions are in the [README](README.md).
 
-Installed directly from GitHub: https://github.com/signalforge-hq1/signalforge-mcp
-Registry name (planned): `dev.signalforge/mcp`
+- GitHub: https://github.com/signalforge-hq1/signalforge-mcp
+- MCP Registry name: `dev.signalforge/mcp` ([registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/dev.signalforge%2Fmcp/versions/latest))
+- Claude Desktop extension: [signalforge-mcp-0.1.0.mcpb](https://github.com/signalforge-hq1/signalforge-mcp/releases/download/v0.1.0/signalforge-mcp-0.1.0.mcpb) from the [v0.1.0 release](https://github.com/signalforge-hq1/signalforge-mcp/releases/tag/v0.1.0)
+- Website: the MCP section on [signalforge.dev](https://signalforge.dev/#mcp)
 
-The GitHub install works now. Publish the Claude Desktop download links after the v0.1.0 GitHub release is uploaded. An npm package is coming soon.
+The snippets below are the launch copy used for the website and the examples README.
 
 ---
 
