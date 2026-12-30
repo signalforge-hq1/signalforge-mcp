@@ -11,9 +11,9 @@
   "version": "0.1.0",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "@signalforge/mcp",
-      "version": "0.1.0",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/signalforge-hq1/signalforge-mcp/releases/download/v0.1.0/signalforge-mcp-0.1.0.mcpb",
+      "fileSha256": "790bb31aee34d46bd8783da577eeb142279ff25faaf755b64c45bd1d973f5c12",
       "transport": {
         "type": "stdio"
       },

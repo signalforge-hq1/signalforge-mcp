@@ -7,3 +7,4 @@ dist/
 *.key
 key.hex
 coverage/
+release/

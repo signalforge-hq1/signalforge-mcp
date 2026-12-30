@@ -2,10 +2,10 @@
 
 Prepared Dec 29, 2026. Nothing below has been added to signalforge.dev or the examples README.
 
-Package: `@signalforge/mcp` (not yet on npm). Repo: https://github.com/signalforge-hq1/signalforge-mcp
+Installed directly from GitHub: https://github.com/signalforge-hq1/signalforge-mcp
 Registry name (planned): `dev.signalforge/mcp`
 
-Publish these only after the npm package is published, otherwise `npx -y @signalforge/mcp` fails for users.
+The GitHub install works now. Publish the Claude Desktop download links after the v0.1.0 GitHub release is uploaded. An npm package is coming soon.
 
 ---
 
@@ -28,7 +28,7 @@ The server is free and open source (MIT). You bring your own RapidAPI key, and u
   "mcpServers": {
     "signal-forge": {
       "command": "npx",
-      "args": ["-y", "@signalforge/mcp"],
+      "args": ["-y", "github:signalforge-hq1/signalforge-mcp"],
       "env": { "RAPIDAPI_KEY": "your-rapidapi-key" }
     }
   }
@@ -56,7 +56,7 @@ The [Signal Forge MCP server](https://github.com/signalforge-hq1/signalforge-mcp
   "mcpServers": {
     "signal-forge": {
       "command": "npx",
-      "args": ["-y", "@signalforge/mcp"],
+      "args": ["-y", "github:signalforge-hq1/signalforge-mcp"],
       "env": { "RAPIDAPI_KEY": "your-rapidapi-key" }
     }
   }
@@ -73,6 +73,18 @@ Each tool call uses one request from your RapidAPI plan for that API.
 
 ---
 
-## 3. n8n note (for either page)
+## 3. Claude Desktop and Cursor (for either page)
 
-n8n's built-in MCP Client nodes connect over HTTP only. Self-hosted n8n can use the community node `n8n-nodes-mcp` with STDIO credentials: Command `npx`, Arguments `-y @signalforge/mcp`, Environment Variables `RAPIDAPI_KEY=your-rapidapi-key`.
+### Claude Desktop
+
+Download the [Signal Forge extension for Claude Desktop](https://github.com/signalforge-hq1/signalforge-mcp/releases/download/v0.1.0/signalforge-mcp-0.1.0.mcpb), open it with Claude Desktop, and enter your RapidAPI key. To configure it manually, use the JSON configuration above.
+
+### Cursor
+
+Add the JSON configuration above to `~/.cursor/mcp.json` (all projects) or to `.cursor/mcp.json` in a project.
+
+---
+
+## 4. n8n note (for either page)
+
+n8n's built-in MCP Client nodes connect over HTTP only. Self-hosted n8n can use the community node `n8n-nodes-mcp` with STDIO credentials: Command `npx`, Arguments `-y github:signalforge-hq1/signalforge-mcp`, Environment Variables `RAPIDAPI_KEY=your-rapidapi-key`.

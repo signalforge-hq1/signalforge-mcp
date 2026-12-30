@@ -16,7 +16,8 @@ Website: [signalforge.dev](https://signalforge.dev)
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 18 or newer. The Claude Desktop extension uses the Node.js runtime bundled with Claude Desktop.
+- Git, for the `npx -y github:signalforge-hq1/signalforge-mcp` install. The first launch downloads and builds the server from GitHub, which can take a little longer. An npm package is coming soon.
 - A RapidAPI key subscribed to the Signal Forge APIs you want to use. Each listing has a free Basic plan.
 
 ## Quick start
@@ -24,7 +25,7 @@ Website: [signalforge.dev](https://signalforge.dev)
 The server speaks MCP over stdio, so you normally start it from an MCP client (see [Client setup](#client-setup)). To check that it runs:
 
 ```bash
-RAPIDAPI_KEY=your-rapidapi-key npx -y @signalforge/mcp
+RAPIDAPI_KEY=your-rapidapi-key npx -y github:signalforge-hq1/signalforge-mcp
 ```
 
 It waits for MCP messages on stdin. Press Ctrl+C to exit.
@@ -41,6 +42,10 @@ The key is only sent to RapidAPI in the `X-RapidAPI-Key` header. It is never wri
 
 ### Claude Desktop
 
+**One-click install:** Download [signalforge-mcp-0.1.0.mcpb](https://github.com/signalforge-hq1/signalforge-mcp/releases/download/v0.1.0/signalforge-mcp-0.1.0.mcpb) and open the downloaded file with Claude Desktop. Click **Install**, then enter your RapidAPI key when prompted. The key is stored as a sensitive setting and passed to the server as `RAPIDAPI_KEY`.
+
+**Alternative: JSON configuration**
+
 Edit `claude_desktop_config.json`:
 
 - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
@@ -51,7 +56,7 @@ Edit `claude_desktop_config.json`:
   "mcpServers": {
     "signal-forge": {
       "command": "npx",
-      "args": ["-y", "@signalforge/mcp"],
+      "args": ["-y", "github:signalforge-hq1/signalforge-mcp"],
       "env": {
         "RAPIDAPI_KEY": "your-rapidapi-key"
       }
@@ -71,7 +76,7 @@ Add the same block to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` 
   "mcpServers": {
     "signal-forge": {
       "command": "npx",
-      "args": ["-y", "@signalforge/mcp"],
+      "args": ["-y", "github:signalforge-hq1/signalforge-mcp"],
       "env": {
         "RAPIDAPI_KEY": "your-rapidapi-key"
       }
@@ -89,7 +94,7 @@ On a self-hosted n8n instance you can use the community node [**MCP Client** (`n
 1. Install `n8n-nodes-mcp` under **Settings → Community nodes** (self-hosted n8n only).
 2. Create credentials of type **MCP Client (STDIO) API**:
    - **Command:** `npx`
-   - **Arguments:** `-y @signalforge/mcp`
+   - **Arguments:** `-y github:signalforge-hq1/signalforge-mcp`
    - **Environment Variables:** `RAPIDAPI_KEY=your-rapidapi-key`
 3. Add the **MCP Client** node, choose those credentials, and pick **List Tools** or **Execute Tool**. To use it inside an AI Agent, set `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true` on the n8n instance.
 
@@ -174,6 +179,14 @@ cd signalforge-mcp
 npm install
 npm test        # builds and runs unit tests with mocked HTTP
 ```
+
+Build the Claude Desktop extension:
+
+```bash
+npm run build:mcpb   # writes release/signalforge-mcp-<version>.mcpb and prints its SHA-256
+```
+
+After rebuilding a release bundle, update `fileSha256` in `server.json` to match the new file.
 
 Test the MCP protocol end to end with the MCP Inspector:
 

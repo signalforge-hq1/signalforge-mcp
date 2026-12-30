@@ -1,0 +1,65 @@
+{
+  "manifest_version": "0.3",
+  "name": "signalforge-mcp",
+  "display_name": "Signal Forge",
+  "version": "0.1.0",
+  "description": "Extract website contacts, check signup email risk, and audit domain email security with your own RapidAPI key.",
+  "author": {
+    "name": "Signal Forge",
+    "url": "https://signalforge.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/signalforge-hq1/signalforge-mcp"
+  },
+  "homepage": "https://signalforge.dev",
+  "documentation": "https://github.com/signalforge-hq1/signalforge-mcp#readme",
+  "support": "https://github.com/signalforge-hq1/signalforge-mcp/issues",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "RAPIDAPI_KEY": "${user_config.rapidapi_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "extract_website_contacts",
+      "description": "Find publicly listed contact details on a business website."
+    },
+    {
+      "name": "check_signup_email_risk",
+      "description": "Score signup-fraud risk for an email address."
+    },
+    {
+      "name": "audit_domain_security",
+      "description": "Audit a domain's email security, DNS records and SSL certificate."
+    }
+  ],
+  "user_config": {
+    "rapidapi_key": {
+      "type": "string",
+      "title": "RapidAPI key",
+      "description": "Your RapidAPI key. Subscribe to each Signal Forge API you want to use; free Basic plans are available.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
