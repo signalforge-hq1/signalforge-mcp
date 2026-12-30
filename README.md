@@ -1,6 +1,8 @@
 # Signal Forge MCP Server
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-signalforge-hq1-signalforge-mcp-c80d5fe3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-signalforge-hq1-signalforge-mcp-c80d5fe3)
+
 
 An open-source [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI agents use three **Signal Forge** APIs through your own RapidAPI key:
 
