@@ -58,6 +58,7 @@ export interface ClientOptions {
 export type ErrorKind =
   | "missing_key"
   | "unauthorized"
+  | "provider_configuration_error"
   | "not_subscribed"
   | "rate_limited"
   | "quota_exceeded"
@@ -255,6 +256,13 @@ export class SignalForgeClient {
     const base = { status: res.status, apiCode: info.code, requestId: requestId ?? info.requestId, retryAfterSeconds, attempts: attempt };
     const suffix = detail ? ` Server message: ${detail}` : "";
 
+    if (info.message?.toLowerCase().includes("x-rapidapi-proxy-secret")) {
+      throw new SignalForgeError(
+        "provider_configuration_error",
+        `Signal Forge service configuration issue, not your key; please report it (HTTP ${res.status}). Report it at https://github.com/signalforge-hq1/signalforge-mcp/issues.${suffix}`,
+        base,
+      );
+    }
     if (res.status === 401) {
       throw new SignalForgeError("unauthorized", `RapidAPI rejected the API key (HTTP 401). Check that RAPIDAPI_KEY holds your current RapidAPI key, with no extra spaces or quotes.${suffix}`, base);
     }

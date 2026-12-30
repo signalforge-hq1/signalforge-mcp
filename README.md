@@ -147,6 +147,7 @@ Errors come back as MCP tool errors (`isError: true`) with a message that says w
 | --- | --- |
 | `RAPIDAPI_KEY` not set | `missing_key`, with a link to the listing where you can subscribe and get a key. |
 | HTTP 401 | `unauthorized`: RapidAPI rejected the key. |
+| Error mentioning `X-RapidAPI-Proxy-Secret` | `provider_configuration_error`: a Signal Forge service configuration issue, not a problem with your key. Please report it. |
 | HTTP 403 | `not_subscribed`: the key is not subscribed to that API, or the key is invalid. Includes the pricing page link. |
 | HTTP 429 | `rate_limited` or `quota_exceeded`, with `Retry-After` when RapidAPI sends it. |
 | Timeout, HTTP 502/503/504 | The server retries once. If it still fails, it suggests waiting a few seconds in case the backend was waking from idle. |

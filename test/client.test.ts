@@ -60,6 +60,29 @@ describe("SignalForgeClient errors", () => {
     expect(err.status).toBe(401);
   });
 
+  it("maps a proxy secret error to a provider-side configuration error", async () => {
+    const fetchImpl = vi.fn(async () =>
+      jsonResponse(401, {
+        error: { code: "unauthorized", message: "Missing or invalid X-RapidAPI-Proxy-Secret header." },
+        requestId: "proxy-request-id",
+      }),
+    );
+    for (const api of Object.values(APIS)) {
+      const err = await caught(clientWith(fetchImpl).call(api, {}));
+      expect(err.kind).toBe("provider_configuration_error");
+      expect(err.status).toBe(401);
+      expect(err.requestId).toBe("proxy-request-id");
+      expect(err.message).toContain("Signal Forge service configuration issue, not your key; please report it");
+      expect(err.message).not.toContain("RAPIDAPI_KEY");
+      expect(err.message).not.toContain("RapidAPI rejected the API key");
+    }
+    expect(fetchImpl).toHaveBeenCalledTimes(Object.values(APIS).length);
+
+    const normal = await caught(clientWith(async () => jsonResponse(401, { message: "Invalid API key." })).call(APIS.contacts, {}));
+    expect(normal.kind).toBe("unauthorized");
+    expect(normal.message).toContain("RapidAPI rejected the API key");
+  });
+
   it("maps 403 to not_subscribed with the listing link", async () => {
     const c = clientWith(async () => jsonResponse(403, { message: "You are not subscribed to this API." }));
     const err = await caught(c.call(APIS.email_risk, {}));
